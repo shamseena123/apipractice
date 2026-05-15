@@ -1,8 +1,18 @@
 import 'package:flutter/material.dart';
 import '../models/user_model.dart';
 
-class UserScreen extends StatelessWidget {
-  UserScreen({super.key});
+class UserScreen extends StatefulWidget {
+  const UserScreen({super.key});
+
+  @override
+  State<UserScreen> createState() => _UserScreenState();
+}
+
+class _UserScreenState extends State<UserScreen> {
+  @override
+  void initState() {
+    super.initState();
+  }
 
   final Map<String, dynamic> userJson = {
     "id": 1,
@@ -40,6 +50,12 @@ class UserScreen extends StatelessWidget {
 
                 const Divider(),
 
+                const Text(
+                  "Address",
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+
+                const SizedBox(height: 8),
                 Text("City: ${user.address.city}"),
                 Text("Street: ${user.address.street}"),
               ],
